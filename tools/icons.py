@@ -275,17 +275,21 @@ BUTTON_ICONS = {
         ".wwww...",
         "........",
     ]),
-    "gmail": ("#ea4335", {"w": "#ffffff", "r": "#c5221f"}, [
-        "........",
-        "wwwwwwww",
-        "wrwwwwrw",
-        "wwrwwrww",
-        "wwwrrwww",
-        "wwwwwwww",
-        "wwwwwwww",
-        "........",
+    # Google "G", drawn in one colour at a time (see DRAW_ORDER)
+    "gmail": ("#ffffff", {"r": "#ea4335", "y": "#fbbc05", "g": "#34a853", "b": "#4285f4"}, [
+        "...rrrr...",
+        ".rrrrrrrr.",
+        "rrr....r..",
+        "yy........",
+        "yy...bbbbb",
+        "yy...bbbbb",
+        "yyy....bbb",
+        ".ggg..bbb.",
+        "..gggggbb.",
+        "...gggg...",
     ]),
 }
+DRAW_ORDER = {"gmail": "rygb"}   # icons that draw themselves in, colour by colour
 
 
 def button(key, label):
@@ -293,12 +297,27 @@ def button(key, label):
     h = 28
     tw = round(len(label) * 7.6 + (len(label) - 1) * 1.2)
     lw = tw + 24
-    px = "".join(f'<rect x="{lw + 6 + x * 2}" y="{6 + y * 2}" width="2" height="2" fill="{cols[ch]}"/>'
-                 for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != ".")
+    off = (h - len(rows) * 2) // 2
+
+    def rects(only=None):
+        return "".join(f'<rect x="{lw + off + x * 2}" y="{off + y * 2}" width="2" height="2" fill="{cols[ch]}"/>'
+                       for y, row in enumerate(rows) for x, ch in enumerate(row)
+                       if ch != "." and (only is None or ch == only))
+
+    order = DRAW_ORDER.get(key)
+    if order:   # 4 s loop: each colour appears in turn, all hold, then clear
+        px = "".join(f'<g opacity="0">{rects(ch)}<animate attributeName="opacity" values="0;1;0" '
+                     f'keyTimes="0;{0.05 + i * 0.06:.2f};0.93" dur="4s" calcMode="discrete" '
+                     f'repeatCount="indefinite"/></g>' for i, ch in enumerate(order))
+    else:
+        px = rects()
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{lw + h}" height="{h}" role="img" '
            f'aria-label="{label}"><title>{label}</title>'
            f'<rect width="{lw}" height="{h}" fill="#555"/>'
            f'<rect x="{lw}" width="{h}" height="{h}" fill="{colour}"/>'
+           + (f'<rect x="{lw}" y=".5" width="{h - .5}" height="{h - 1}" fill="none" stroke="#c8ccd1"/>'
+              if colour == "#ffffff" else "")   # keep a white square visible on white pages
+           + f''
            f'<g shape-rendering="crispEdges">{px}</g>'
            f'<text x="{lw / 2}" y="18" fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,'
            f'DejaVu Sans,sans-serif" font-size="10" font-weight="bold" letter-spacing="1.2" '
