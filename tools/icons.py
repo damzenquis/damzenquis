@@ -202,6 +202,110 @@ def bar(name, rgb, phase, rows, scale=3):
     (OUT / f"bar-{name}.svg").write_text(svg, encoding="utf-8")
 
 
+# ---- Waving hand: drawn once, then rotated about the wrist ----
+HAND = [
+    ".....yy......",
+    "..yy.yy.yy...",
+    "..yy.yy.yy...",
+    "..yy.yy.yy.yy",
+    "..yy.yy.yy.yy",
+    "..yy.yy.yy.yy",
+    "y.yy.yy.yy.yy",
+    "yy.y.yy.yy.yy",
+    "yyyyyyyyyyyyy",
+    ".yyyyyyyyyyyy",
+    "..yyyyyyyyyyy",
+    "..yyyyyyyyyyy",
+    "...yyyyyyyyy.",
+    "....yyyyyyy..",
+    "....yyyyyyy..",
+    "....yyyyyyy..",
+]
+HAND_COLOURS = [(20, 16, 11), (247, 201, 72), (255, 230, 150), (214, 156, 44)]
+
+
+def wave():
+    size, ox, oy = 24, 5, 4            # canvas, hand offset
+    pivot = (ox + 7.5, oy + 15.5)        # the wrist
+    base = Image.new("L", (size, size), 0)
+    for y, row in enumerate(HAND):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                base.putpixel((ox + x, oy + y), 1)
+    pal = [0, 0, 0] + [v for c in HAND_COLOURS for v in c]
+    frames = []
+    for angle, ms in [(0, 140), (-14, 110), (-24, 160), (-14, 110), (0, 110), (10, 140), (0, 110),
+                      (-14, 110), (-24, 160), (-14, 110), (0, 900)]:
+        m = base.rotate(angle, resample=Image.NEAREST, center=pivot)
+        on = {(x, y) for y in range(size) for x in range(size) if m.getpixel((x, y))}
+        im = Image.new("P", (size, size), 0)
+        im.putpalette(pal)
+        for x, y in on:
+            c = 3 if (x - 1, y - 1) not in on else 4 if (x + 1, y + 1) not in on else 2
+            im.putpixel((x, y), c)
+        for x, y in on:
+            for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if n not in on and 0 <= n[0] < size and 0 <= n[1] < size:
+                    im.putpixel(n, 1)
+        frames.append((im.resize((size * 2, size * 2), Image.NEAREST), ms))
+    frames[0][0].save(OUT / "wave.gif", save_all=True, append_images=[f for f, _ in frames[1:]],
+                      duration=[ms for _, ms in frames], loop=0, disposal=2, transparency=0,
+                      optimize=False)
+
+
+# ---- Contact buttons: grey name on the left, brand-coloured pixel icon on the right ----
+BUTTON_ICONS = {
+    "linkedin": ("#0a66c2", {"w": "#ffffff"}, [
+        "ww......",
+        "ww......",
+        "........",
+        "ww.wwww.",
+        "ww.wwwww",
+        "ww.ww.ww",
+        "ww.ww.ww",
+        "ww.ww.ww",
+    ]),
+    "kofi": ("#29abe0", {"w": "#ffffff", "r": "#ff5e5b"}, [
+        "........",
+        "wwwwww..",
+        "wrwrwww.",
+        "wrrrww.w",
+        "wwrwww.w",
+        "wwwwwww.",
+        ".wwww...",
+        "........",
+    ]),
+    "gmail": ("#ea4335", {"w": "#ffffff", "r": "#c5221f"}, [
+        "........",
+        "wwwwwwww",
+        "wrwwwwrw",
+        "wwrwwrww",
+        "wwwrrwww",
+        "wwwwwwww",
+        "wwwwwwww",
+        "........",
+    ]),
+}
+
+
+def button(key, label):
+    colour, cols, rows = BUTTON_ICONS[key]
+    h = 28
+    tw = round(len(label) * 7.6 + (len(label) - 1) * 1.2)
+    lw = tw + 24
+    px = "".join(f'<rect x="{lw + 6 + x * 2}" y="{6 + y * 2}" width="2" height="2" fill="{cols[ch]}"/>'
+                 for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != ".")
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{lw + h}" height="{h}" role="img" '
+           f'aria-label="{label}"><title>{label}</title>'
+           f'<rect width="{lw}" height="{h}" fill="#555"/>'
+           f'<rect x="{lw}" width="{h}" height="{h}" fill="{colour}"/>'
+           f'<g shape-rendering="crispEdges">{px}</g>'
+           f'<text x="{lw / 2}" y="18" fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,'
+           f'DejaVu Sans,sans-serif" font-size="10" font-weight="bold" letter-spacing="1.2" '
+           f'textLength="{tw}">{label}</text></svg>')
+    (OUT / f"btn-{key}.svg").write_text(svg, encoding="utf-8")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     s = 2
@@ -219,6 +323,9 @@ def main():
     save_gif("coffee.gif", [(st + MUG, 220) for st in STEAM], s)
     for name, (rgb, phase) in BARS.items():
         bar(name, rgb, phase, rows=24 if name == "important" else 22)  # Important wraps to 3 lines
+    wave()
+    for key, label in (("linkedin", "LINKEDIN"), ("kofi", "KO-FI"), ("gmail", "GMAIL")):
+        button(key, label)
     print("icons written to", OUT)
 
 
