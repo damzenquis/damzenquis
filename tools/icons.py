@@ -178,24 +178,28 @@ BARS = {
 
 
 def bar(name, rgb, phase, rows, scale=3):
-    """Three art pixels wide: highlight, colour, shadow, with a glow flowing down."""
+    """Three art pixels wide: highlight, colour, shadow, with a glow stepping down.
+
+    Written as an animated SVG, not a GIF: GitHub wraps GIFs in its own
+    play/pause player, which breaks align="left" and lets text run over the bar.
+    """
+    hexc = lambda c: "#%02x%02x%02x" % c
     lit = tuple(min(255, c + 90) for c in rgb)
     hi = tuple(min(255, c + 40) for c in rgb)
     lo = tuple(int(c * .7) for c in rgb)
-    pal = [0, 0, 0] + [v for col in (hi, rgb, lo, lit) for v in col]
-    steps = list(range(-4, rows + 4)) + [None] * 18       # flow, then rest
-    steps = steps[phase % len(steps):] + steps[:phase % len(steps)]
-    imgs = []
-    for pos in steps:
-        im = Image.new("P", (3, rows), 0)
-        im.putpalette(pal)
-        for y in range(rows):
-            for x, idx in enumerate((1, 2, 3)):
-                glow = pos is not None and abs(y - pos) <= 1 and x < 2
-                im.putpixel((x, y), 4 if glow else idx)
-        imgs.append(im.resize((3 * scale, rows * scale), Image.NEAREST))
-    imgs[0].save(OUT / f"bar-{name}.gif", save_all=True, append_images=imgs[1:], duration=90,
-                 loop=0, disposal=2, transparency=0, optimize=False)
+    steps = list(range(-4, rows + 4)) + [-4] * 18          # flow, then rest off-bar
+    frame = 0.09
+    dur = len(steps) * frame
+    values = ";".join(str(v - 1) for v in steps)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{3 * scale}" height="{rows * scale}" '
+           f'viewBox="0 0 3 {rows}" shape-rendering="crispEdges">'
+           f'<rect x="0" y="0" width="1" height="{rows}" fill="{hexc(hi)}"/>'
+           f'<rect x="1" y="0" width="1" height="{rows}" fill="{hexc(rgb)}"/>'
+           f'<rect x="2" y="0" width="1" height="{rows}" fill="{hexc(lo)}"/>'
+           f'<rect x="0" y="-5" width="2" height="3" fill="{hexc(lit)}">'
+           f'<animate attributeName="y" values="{values}" dur="{dur:.2f}s" calcMode="discrete" '
+           f'begin="-{phase * frame:.2f}s" repeatCount="indefinite"/></rect></svg>')
+    (OUT / f"bar-{name}.svg").write_text(svg, encoding="utf-8")
 
 
 def main():
