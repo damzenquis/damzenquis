@@ -85,16 +85,19 @@ def face(expr, hb):
         for x, y in pts:
             px[(x, y + hb)] = c
 
+    def oval(cx):  # tall rounded eye, 3 wide and 5 tall
+        return {(cx, 8), (cx, 12)} | {(cx + dx, y) for dx in (-1, 0, 1) for y in (9, 10, 11)}
+
     if expr in ("open", "look"):
-        put(column(9, 10, 12) | column(16, 10, 12), INK)
-        put({(9, 10), (16, 10)}, GLINT)
+        put(oval(9) | oval(17), INK)
+        put({(8, 9), (16, 9)}, GLINT)
     if expr == "blink" or expr == "yawn1":
-        put({(9, 12), (10, 12), (16, 12), (17, 12)}, INK)
+        put({(x, 11) for x in (8, 9, 10, 16, 17, 18)}, INK)
     if expr == "happy":
-        put({(9, 11), (10, 11), (8, 12), (11, 12), (16, 11), (17, 11), (15, 12), (18, 12)}, INK)
+        put({(8, 11), (9, 10), (10, 11), (16, 11), (17, 10), (18, 11)}, INK)
         put({(6, 13), (7, 13), (19, 13), (20, 13)}, BLUSH)
     if expr == "yawn2":
-        put({(8, 10), (9, 11), (10, 11), (8, 12), (18, 10), (17, 11), (16, 11), (18, 12)}, INK)
+        put({(8, 9), (9, 10), (10, 10), (8, 11), (18, 9), (17, 10), (16, 10), (18, 11)}, INK)
     # nose and mouth
     if expr in ("open", "blink", "look"):
         put({(13, 13)}, NOSE)
