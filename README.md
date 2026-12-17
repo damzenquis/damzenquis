@@ -4,7 +4,7 @@
   </a>
 </p>
 
-<h1 align="center">David Morales</h1>
+<h1 align="center">David Morales<br><img src="assets/spacer.png" width="1" height="62" alt=""></h1>
 
 <p align="center"><i>Solo creator · MZDLabs LLC</i></p>
 
@@ -21,7 +21,7 @@
 
 <!-- Intro box -->
 
-## 𝐇𝐞𝐥𝐥𝐨 𝐭𝐡𝐞𝐫𝐞, 𝐟𝐞𝐥𝐥𝐨𝐰 <𝚌𝚘𝚍𝚎𝚛 />! <img src="https://user-images.githubusercontent.com/74038190/214644152-52f47eb3-5e31-4f47-8758-05c9468d5596.gif" width="30px"><img align="right" src="https://komarev.com/ghpvc/?username=damzenquis&style=for-the-badge&color=blue" alt="Profile views">
+## 𝐇𝐞𝐥𝐥𝐨 𝐭𝐡𝐞𝐫𝐞, 𝐟𝐞𝐥𝐥𝐨𝐰 <𝚌𝚘𝚍𝚎𝚛 />! <img src="assets/wave.gif" width="36" alt="A waving pixel hand"><img align="right" src="https://komarev.com/ghpvc/?username=damzenquis&style=for-the-badge&color=blue" alt="Profile views">
 
 <p><img align="left" src="assets/bar-beware.svg" width="9" height="66" alt=""><img src="assets/icon-beware.gif" width="20" height="20" alt=""> <b>Beware</b><br>
 Thank you for finding me. Welcome to my digital world!<br clear="left"></p>
@@ -39,6 +39,12 @@ Great ideas always begin with a conversation — my inbox is always open!<br cle
 
 <p><img align="left" src="assets/bar-support.svg" width="9" height="66" alt=""><img src="assets/icon-support.gif" width="20" height="20" alt=""> <b>Support</b><br>
 If you enjoy what I create, feel free to fuel my next idea with a <a href="https://ko-fi.com/damzenquis">coffee</a>.<br clear="left"></p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/david-morales-6325a7368/"><img src="assets/btn-linkedin.svg" height="28" alt="LinkedIn"></a>&nbsp;
+  <a href="https://ko-fi.com/damzenquis"><img src="assets/btn-kofi.svg" height="28" alt="Ko-fi"></a>&nbsp;
+  <a href="mailto:team@mzdlabs.org"><img src="assets/btn-gmail.svg" height="28" alt="Gmail"></a>
+</p>
 
 ---
 
