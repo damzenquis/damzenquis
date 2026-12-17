@@ -43,7 +43,7 @@ If you enjoy what I create, feel free to fuel my next idea with a <a href="https
 <p align="center">
   <a href="https://www.linkedin.com/in/david-morales-6325a7368/"><img src="assets/btn-linkedin.svg" height="28" alt="LinkedIn"></a>&nbsp;
   <a href="https://ko-fi.com/damzenquis"><img src="assets/btn-kofi.svg" height="28" alt="Ko-fi"></a>&nbsp;
-  <a href="mailto:team@mzdlabs.org"><img src="assets/btn-gmail.svg" height="28" alt="Gmail"></a>
+  <a href="mailto:mzdlabs.tester@gmail.com"><img src="assets/btn-gmail.svg" height="28" alt="Gmail"></a>
 </p>
 
 ---
