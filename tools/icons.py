@@ -289,7 +289,23 @@ BUTTON_ICONS = {
         "...gggg...",
     ]),
 }
-DRAW_ORDER = {"gmail": "rygb"}   # icons that draw themselves in, colour by colour
+
+# All three button icons share one 4 s loop: they move for the first 0.8 s
+# (eight 0.1 s steps), then all stand still for 3.2 s, then repeat.
+LOOP = 4.0
+STEP = 0.1
+
+
+def key_times(n):
+    """keyTimes for n values, one value per 0.1 s step from t = 0."""
+    return ";".join(f"{i * STEP / LOOP:.3f}" for i in range(n))
+
+
+def anim(tag, attr, values, **extra):
+    more = "".join(f' {k}="{v}"' for k, v in extra.items())
+    return (f'<{tag} attributeName="{attr}" values="{";".join(map(str, values))}" '
+            f'keyTimes="{key_times(len(values))}" dur="{LOOP:g}s" calcMode="discrete" '
+            f'repeatCount="indefinite"{more}/>')
 
 
 def button(key, label):
@@ -299,16 +315,26 @@ def button(key, label):
     lw = tw + 24
     off = (h - len(rows) * 2) // 2
 
-    def rects(only=None):
+    def rects(keep=lambda x, ch: True):
         return "".join(f'<rect x="{lw + off + x * 2}" y="{off + y * 2}" width="2" height="2" fill="{cols[ch]}"/>'
                        for y, row in enumerate(rows) for x, ch in enumerate(row)
-                       if ch != "." and (only is None or ch == only))
+                       if ch != "." and keep(x, ch))
 
-    order = DRAW_ORDER.get(key)
-    if order:   # 4 s loop: each colour appears in turn, all hold, then clear
-        px = "".join(f'<g opacity="0">{rects(ch)}<animate attributeName="opacity" values="0;1;0" '
-                     f'keyTimes="0;{0.05 + i * 0.06:.2f};0.93" dur="4s" calcMode="discrete" '
-                     f'repeatCount="indefinite"/></g>' for i, ch in enumerate(order))
+    if key == "gmail":
+        # The G draws itself in: red, yellow, green, blue, one every 0.2 s, done at 0.8 s.
+        px = "".join(f'<g opacity="0">{rects(lambda x, c, ch=ch: c == ch)}'
+                     + anim("animate", "opacity", [0] * (2 + 2 * i) + [1]) + "</g>"
+                     for i, ch in enumerate("rygb"))
+    elif key == "kofi":
+        # The cup spins a full turn in 45-degree steps and lands back where it started.
+        cx, cy = lw + h / 2, h / 2
+        turn = [f"{a} {cx} {cy}" for a in range(0, 360, 45)] + [f"0 {cx} {cy}"]
+        px = (f'<g>{rects()}' + anim("animateTransform", "transform", turn, type="rotate") + "</g>")
+    elif key == "linkedin":
+        # The "n" does a small hop to get ready, then a full jump; the "i" stays put.
+        hop = [f"0 {dy}" for dy in (0, -2, 0, -4, -6, -6, -4, -2, 0)]
+        px = (rects(lambda x, ch: x < 3) + f'<g>{rects(lambda x, ch: x >= 3)}'
+              + anim("animateTransform", "transform", hop, type="translate") + "</g>")
     else:
         px = rects()
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{lw + h}" height="{h}" role="img" '
