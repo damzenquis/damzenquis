@@ -1,6 +1,6 @@
 """Draws the small animated pixel icons and box bars used in the profile README.
 
-Same style as the bonsai and the Octocat: chunky pixels, near-black outline,
+Same style as the bonsai and the cat: chunky pixels, near-black outline,
 transparent background. Run:  python tools/icons.py   (needs Pillow)
 Writes into assets/.
 """
