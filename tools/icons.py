@@ -367,7 +367,7 @@ def main():
                                   (HEART_SMALL, 700)], s)
     save_gif("coffee.gif", [(st + MUG, 220) for st in STEAM], s)
     for name, (rgb, phase) in BARS.items():
-        bar(name, rgb, phase, rows=24 if name == "important" else 22)  # Important wraps to 3 lines
+        bar(name, rgb, phase, rows=22)
     wave()
     for key, label in (("linkedin", "LINKEDIN"), ("kofi", "KO-FI"), ("gmail", "GMAIL")):
         button(key, label)

@@ -26,13 +26,13 @@
 <p><img align="left" src="assets/bar-beware.svg" width="9" height="66" alt=""><img src="assets/icon-beware.gif" width="20" height="20" alt=""> <b>Beware</b><br>
 Thank you for finding me. Welcome to my digital world!<br clear="left"></p>
 
-<img align="right" src="assets/octocat.gif" width="200" alt="A pixel-art Octocat blinking, yawning and hopping around">
+<img align="right" src="assets/cat.gif" width="228" alt="A pixel-art black cat with a sprout on its head, blinking, yawning and jumping around">
 
 <p><img align="left" src="assets/bar-disclaimer.svg" width="9" height="66" alt=""><img src="assets/icon-disclaimer.gif" width="20" height="20" alt=""> <b>Disclaimer</b><br>
 I'm currently working on turning ideas into meaningful digital experiences.<br clear="left"></p>
 
-<p><img align="left" src="assets/bar-important.svg" width="9" height="72" alt=""><img src="assets/icon-important.gif" width="20" height="20" alt=""> <b>Important</b><br>
-My curiosity begs me to master and experiment with a single programming language, but I need help choosing.<br clear="left"></p>
+<p><img align="left" src="assets/bar-important.svg" width="9" height="66" alt=""><img src="assets/icon-important.gif" width="20" height="20" alt=""> <b>Important</b><br>
+Behold — my buddy, the Great Cat Jiro! (Or Jiro for short.)<br clear="left"></p>
 
 <p><img align="left" src="assets/bar-tip.svg" width="9" height="66" alt=""><img src="assets/icon-tip.gif" width="20" height="20" alt=""> <b>Tip</b><br>
 Great ideas always begin with a conversation — my inbox is always open!<br clear="left"></p>
